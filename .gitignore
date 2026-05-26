@@ -1,0 +1,31 @@
+# ========================================================================================================================
+# Activity: Indirect Communication | Distributed Systems | Universidade Tecnológica Federal do Paraná
+# Authors: Gabriel Craco Tasarz, Leonardo Jun'Ity Ozima
+# Professor: Prof. Rodrigo Campiolo
+# Release Date: May 25, 2026
+# Last Change At: May 25, 2026
+# ========================================================================================================================
+
+# Dataset
+datasets/Tweets.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+venv/
+
+# Java / Maven
+classifiers/target/
+*.class
+*.jar
+
+# Docker
+rabbitmq_data/
+
+# IDEs
+.idea/
+.vscode/
+*.iml

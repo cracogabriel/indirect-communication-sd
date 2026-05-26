@@ -1,0 +1,30 @@
+# ========================================================================================================================
+# Activity: Indirect Communication | Distributed Systems | Universidade Tecnológica Federal do Paraná
+# Authors: Gabriel Craco Tasarz, Leonardo Jun'Ity Ozima
+# Professor: Prof. Rodrigo Campiolo
+# Release Date: May 25, 2026
+# Last Change At: May 25, 2026
+# ========================================================================================================================
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rabbitmq_data:
