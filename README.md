@@ -1,4 +1,4 @@
-# Indirect Communication: Distributed Systems
+# Indirect Communication — Distributed Systems
 
 A distributed tweet pipeline built with Python and Java as part of the Distributed Systems course.  
 Tweets are collected, classified by topic, and distributed to subscribers using **RabbitMQ** as the message broker.
@@ -39,6 +39,8 @@ Proposed by Prof. Rodrigo Campiolo as part of the Distributed Systems course. Th
 ---
 
 ## Architecture
+
+![Architecture](architecture.png)
 
 ```
 ┌─────────────────────┐   queue "tweets"   ┌─────────────────────┐   exchange "tweets"   ┌─────────────────────┐
@@ -89,7 +91,7 @@ docker compose up -d
 | `5672`  | AMQP connection (services) |
 | `15672` | Web management panel       |
 
-Management panel: `http://localhost:15672` —> login: `admin` / `admin`
+Management panel: `http://localhost:15672` — login: `admin` / `admin`
 
 To shut down:
 
@@ -167,7 +169,7 @@ Each classifier consumes tweets from the `tweets` queue, resolves the target top
 
 ### Subscribers
 
-On startup, the subscriber prompts the user to select one or more topics. For each chosen topic, an **exclusive temporary queue** is declared and bound to the `tweets` exchange. All active subscribers on the same topic receive every event independently. When a subscriber disconnects, its queue is automatically deleted, no message history is retained.
+On startup, the subscriber prompts the user to select one or more topics. For each chosen topic, an **exclusive temporary queue** is declared and bound to the `tweets` exchange. All active subscribers on the same topic receive every event independently. When a subscriber disconnects, its queue is automatically deleted — no message history is retained.
 
 **Install dependencies:**
 
